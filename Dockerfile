@@ -1,5 +1,5 @@
 # Stage 1: Build Rust Solver
-FROM rust:1.100.0@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254 AS rust-builder
+FROM rust:1.100.1@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2 AS rust-builder
 COPY scripts/install_proto_toolchain.sh /tmp/install_proto_toolchain.sh
 RUN apt-get update && apt-get install -y ca-certificates curl unzip \
     && SKIP_DART_PLUGIN=1 PROTO_TOOLCHAIN_DIR=/opt/gantt-proto bash /tmp/install_proto_toolchain.sh \
