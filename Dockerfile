@@ -12,7 +12,7 @@ WORKDIR /app/gantt_solver_rs
 RUN cargo build --release --locked --jobs 1
 
 # Stage 2: Build Dart Server (Forces Sequential Execution)
-FROM dart:3.14.2@sha256:5785392039a40391f13e9c437676e9801b2457e9345d62d262e00b4ac6c4b591 AS dart-builder
+FROM dart:3.14.4@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8 AS dart-builder
 
 # We copy a file from the previous stage here. This forces Docker to 
 # wait for the Rust build to finish completely before starting the Dart build,
